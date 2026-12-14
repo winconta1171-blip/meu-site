@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel administrativo — IP Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="eyebrow">ÁREA RESTRITA</div>
+      <h1>IP Tracker</h1>
+      <p>Entre com as credenciais configuradas nas variáveis de ambiente do Netlify.</p>
+      <form id="loginForm" class="notice">
+        <label>Usuário<input id="username" autocomplete="username" required></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required></label>
+        <div class="actions"><button type="submit">Entrar</button></div>
+        <p id="loginStatus" class="muted" role="status"></p>
+      </form>
+      <section id="dashboard" hidden>
+        <div class="actions"><button id="refresh">Atualizar</button><button id="logout" class="secondary">Sair</button></div>
+        <div class="stats">
+          <div class="stat"><span>Registros carregados</span><strong id="count">0</strong></div>
+        </div>
+        <h2>Últimos acessos</h2>
+        <div class="table-wrap"><table><thead><tr><th>IP</th><th>Data/hora</th><th>Consentimento</th><th>Localização aproximada</th></tr></thead><tbody id="records"></tbody></table></div>
+        <p class="muted">A localização é aproximada e pode estar incorreta. O painel exibe no máximo 200 registros recentes.</p>
+      </section>
+    </section>
+  </main>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
